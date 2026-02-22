@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Le Tout-Paris Luxury Ordering</title>
+
+<!-- Premium Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: #000;
+    color: white;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: gold;
+    margin: 0;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+/* SECTION */
+.section {
+    padding: 40px 20px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid gold;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(212,175,55,0.3);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 5px;
+}
+
+/* BUTTON */
+button {
+    background: gold;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 20px rgba(212,175,55,0.5);
+}
+
+/* CART */
+.cart {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 30px;
+}
+
+.total {
+    font-size: 1.5rem;
+    color: gold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Le Tout-Paris</h1>
+        <p>Luxury Fine Dining Experience</p>
+    </div>
+</div>
+
+<div class="section">
+
+<h2>Our Exclusive Menu</h2>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb">
+    <h3>Truffle Pasta (€45)</h3>
+    Quantity:
+    <input type="number" id="pasta" value="0" min="0">
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+    <h3>Premium Steak (€75)</h3>
+    Quantity:
+    <input type="number" id="steak" value="0" min="0">
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
+    <h3>Luxury Dessert (€30)</h3>
+    Quantity:
+    <input type="number" id="dessert" value="0" min="0">
+</div>
+
+<button onclick="addToCart()">Add to Cart</button>
+
+<div class="cart" id="cart">
+    <h2>Your Cart</h2>
+    <p id="items">No items yet</p>
+    <p class="total" id="total">Total: €0</p>
+
+    <h3>Customer Details</h3>
+    <input type="text" placeholder="Your Name">
+    <input type="text" placeholder="Phone Number">
+    <button>Proceed to Payment</button>
+</div>
+
+</div>
+
+<script>
+function addToCart() {
+    let pasta = parseInt(document.getElementById("pasta").value) || 0;
+    let steak = parseInt(document.getElementById("steak").value) || 0;
+    let dessert = parseInt(document.getElementById("dessert").value) || 0;
+
+    let total = (pasta*45) + (steak*75) + (dessert*30);
+
+    document.getElementById("items").innerText =
+        "Truffle Pasta x" + pasta +
+        ", Steak x" + steak +
+        ", Dessert x" + dessert;
+
+    document.getElementById("total").innerText =
+        "Total: €" + total;
+}
+</script>
+
+</body>
+</html>
